@@ -28,22 +28,22 @@
             </Border>
             <Border Width="1" Height="70" HorizontalAlignment="Right" Background="{StaticResource Line}"/>
 
-            <Button Style="{StaticResource Default}" Grid.Column="1">
+            <Button Click="Button_Click" Tag="Поставщики" Uid="Название" Style="{StaticResource Default}" Grid.Column="1">
                 <TextBlock Text="Поставщики" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" TextWrapping="WrapWithOverflow" FontWeight="Bold"/>
             </Button>
             <Border Grid.Column="1" Width="1" Height="70" HorizontalAlignment="Right" Background="{StaticResource Line}"/>
-            
-            <Button Style="{StaticResource Default}" Grid.Column="2">
+
+            <Button Click="Button_Click" Tag="СписокТовара" Uid="НазваниеТовара" Style="{StaticResource Default}" Grid.Column="2">
                 <TextBlock Text="Список товаров" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" TextWrapping="WrapWithOverflow" FontWeight="Bold"/>
             </Button>
             <Border Grid.Column="2" Width="1" Height="70" HorizontalAlignment="Right" Background="{StaticResource Line}"/>
 
-            <Button Style="{StaticResource Default}" Grid.Column="3">
+            <Button Click="Button_Click" Tag="ПолучателиТовара" Uid="Товар" Style="{StaticResource Default}" Grid.Column="3">
                 <TextBlock Text="Получатели" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" TextWrapping="WrapWithOverflow" FontWeight="Bold"/>
             </Button>
             <Border Grid.Column="3" Width="1" Height="70" HorizontalAlignment="Right" Background="{StaticResource Line}"/>
 
-            <Button Style="{StaticResource Default}" Grid.Column="4">
+            <Button Click="Button_Click" Tag="Кладовщики" Uid="Тип" Style="{StaticResource Default}" Grid.Column="4">
                 <TextBlock Text="Кладовщики" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" TextWrapping="WrapWithOverflow" FontWeight="Bold"/>
             </Button>
             <Border Grid.Column="4" Width="1" Height="70" HorizontalAlignment="Right" Background="{StaticResource Line}"/>
@@ -51,29 +51,29 @@
 
             <StackPanel Grid.Column="5"  VerticalAlignment="Center">
                 <TextBlock Text="Время:"  TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" FontWeight="Bold" TextWrapping="WrapWithOverflow"/>
-                <TextBlock Text="CurrentTime"  TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" TextWrapping="WrapWithOverflow"/>
+                <TextBlock Name="DateBlock" Text="CurrentTime"  TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" TextWrapping="WrapWithOverflow"/>
             </StackPanel>
         </Grid>
 
         <StackPanel Orientation="Horizontal" Grid.Row="1" Background="{DynamicResource Current}">
-            <TextBox FontSize="22" Margin="5" Width="300" Height="40" HorizontalAlignment="Left"/>
-            <Button Margin="5" Style="{StaticResource Active}">
-                <TextBlock FontWeight="Bold" Text="Поиск" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" Width="100"/>
+            <TextBox Name="SrcBox" FontSize="22" Margin="5" Width="300" Height="40" HorizontalAlignment="Left"/>
+            <Button Name="SrcBtn" Click="SrcBtn_Click" Margin="5" Style="{StaticResource Active}" Width="280">
+                <TextBlock Name="SrcBlock" FontWeight="Bold" Text="Поиск" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" Width="100"/>
             </Button>
         </StackPanel>
 
-        <ComboBox Grid.Row="1" Name="ThemeComboBox" SelectionChanged="ThemeComboBox_SelectionChanged" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="20">
+        <ComboBox Grid.Row="1" Name="ThemeComboBox" SelectionChanged="ThemeComboBox_SelectionChanged" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="20" Margin="745,0,0,0" Width="145">
             <ComboBoxItem Content="Светлая"/>
             <ComboBoxItem Content="Тёмная"/>
         </ComboBox>
 
-        <DataGrid Grid.Row="2"/>
+        <DataGrid Name="DataGrid" Grid.Row="2"/>
 
         <StackPanel Orientation="Horizontal" Grid.Row="3" Background="{DynamicResource Current}">
-            <Button Margin="5" Style="{StaticResource Active}">
+            <Button Click="Button_Click_1" Margin="5" Style="{StaticResource Active}">
                 <TextBlock FontWeight="Bold" Text="Добавить" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" Width="200"/>
             </Button>
-            <Button Margin="5" Style="{StaticResource Active}">
+            <Button Click="DltBtn_Click" Margin="5" Style="{StaticResource Active}">
                 <TextBlock FontWeight="Bold" Text="Удалить" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="22" Width="200"/>
             </Button>
         </StackPanel>
